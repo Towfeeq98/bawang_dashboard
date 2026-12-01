@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ba Wang Fusion Tea – Area Dashboard (Towfeeq)</title>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--tx:#222;--mu:#6b6b6b;--bd:#e4e0d8;--c0:#d9a441;--c1:#2f7d6d;--c2:#8a4b2d}
+@media(prefers-color-scheme:dark){:root{--bg:#1a1a18;--card:#242421;--tx:#eee;--mu:#a5a39b;--bd:#3a3935;--c0:#e5b85c;--c1:#4fae9b;--c2:#c98460}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif;padding:20px}
+main{max-width:920px;margin:auto}
+h1{font-size:22px;margin:0}
+h2{font-size:16px;margin:0 0 8px}
+.sub{color:var(--mu);margin:2px 0 14px}
+.sum{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin-bottom:14px;font-weight:600}
+.status{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin-bottom:14px}
+.status b{display:block;font-size:15px;margin-bottom:4px}
+.status span{display:inline-block;margin:2px 14px 2px 0;font-size:14px}
+.status p{margin:8px 0 0;font-size:14px}
+.warn{background:#fff4d6;border:1px solid #d9a441;border-radius:10px;padding:12px 16px;margin-bottom:14px}
+@media(prefers-color-scheme:dark){.warn{background:#2e2a1e;border-color:#e5b85c}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.t,.box{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}
+.t b{display:block;font-size:26px}
+.t span{color:var(--mu);font-size:13px}
+.na{color:var(--mu);font-size:26px}
+.box{overflow-x:auto;margin-bottom:14px}
+.box ul{margin:0;padding-left:20px}
+.box p{margin:8px 0 0}
+svg{width:100%;min-width:560px;height:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--bd)}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{font-weight:700}
+.cap{color:var(--mu);font-size:13px;margin-bottom:6px}
+.next{display:block;color:var(--mu);font-size:13px;margin-top:4px}
+.lg span{margin-right:14px;font-size:13px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.fn{color:var(--mu);font-size:12px;margin-bottom:14px}
+.privacy{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin-bottom:14px}
+.privacy p{margin:6px 0 0;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Ba Wang Fusion Tea – Area Dashboard</h1>
+<div class="sub">Prepared for Mei, Area Manager · Prepared by Mohammad Faizal Bin Zainal (Faizal) · Enhanced by Towfeeq · Sales Jan–Oct 2026 · <b>Data as at: 31 Oct 2026</b> (latest month in the sales file)</div>
+<div class="status"><b>Status</b><span>Sales — ready</span><span>Meetings — ready</span><span>Enquiries — ready</span><span>Next update: to confirm</span><p>Next step for Mei: check the October tile and the monthly table below. No reply is needed.</p><p>When a new version is ready, it will be shared with you. This file does not send SMS alerts.</p></div>
+<div class="sum" id="sum"></div>
+<div class="tiles">
+<div class="t"><span>Jan–Oct 2026 drink sales</span><b id="grand"></b><span class="next">Next update: to confirm</span></div>
+<div class="t"><span>Oct 2026 drink sales</span><b id="oct"></b></div>
+<div class="t"><span>Meeting hours · 30 Nov–4 Dec 2026</span><b id="mh"></b></div>
+<div class="t"><span>Member enquiries · 30 Nov 2026</span><b id="me"></b></div>
+</div>
+<div class="warn"><b>Please note — these figures cover different periods:</b> Sales are Jan–Oct 2026. Meetings are 30 Nov–4 Dec 2026. Enquiries are 30 Nov 2026. Do not compare them as if they cover the same period.</div>
+<div class="box"><div class="cap">Monthly drink sales, Jan–Oct 2026 · Next update: to confirm</div><div class="lg" id="lg"></div><svg id="ch" viewBox="0 0 700 280" role="img" aria-label="Monthly drink sales by drink, January to October 2026, grouped bars"></svg></div>
+<div class="box"><table id="tb"></table></div>
+<div class="box"><h2>Checks — validation</h2><ul><li>357 rows checked</li><li>Monthly totals reconcile to S$3,724,189</li><li>Every sales value equals cups × menu price</li><li>5 duplicate rows removed</li></ul><p>If a new file fails a check, the check names the one bad row — month, outlet, drink, cups and sales value — and only that row needs to be fixed. You do not have to start again.</p></div>
+<div class="box"><h2>Input note — files used and new files</h2><p>Files used: data/bawang_sales_2026_clean.csv (357 rows, Jan–Oct 2026, 12 outlets, 3 drinks) and bawang_menu.csv for menu prices (Jasmine Milk Tea S$5.90, Osmanthus Oolong S$6.50, Brown Sugar Pu'er S$6.90).</p><p>Cleaning done: 4 blank rows removed, 5 duplicate rows removed, outlet case standardised, JMT / OO / BSP expanded using bawang_menu.csv, and 3 “$x,xxx.xx” sales values converted to plain numbers.</p><p>A new sales file must be a CSV file with this header: month,outlet,drink,cups,sales_sgd — month as YYYY-MM, outlet as the full outlet name, drink as the full drink name, cups as a whole number, and sales_sgd as a plain number with no dollar sign and no commas.</p></div>
+<div class="fn">Source: data/bawang_sales_2026_clean.csv — 357 rows, Jan–Oct 2026, 12 outlets, 3 drinks, SGD. Punggol has no August rows in the source file, so August is understated. Meeting hours: 7.75 hours from 9 timed events in Google Calendar, 30 Nov–4 Dec 2026; the all-day Bugis outlet refit was excluded. Member enquiries: 15 in Gmail, 30 Nov 2026. Please note: sales, meetings and enquiries cover different periods — sales are Jan–Oct 2026, meetings are 30 Nov–4 Dec 2026, and enquiries are 30 Nov 2026. Both the meetings and enquiries figures are not Jan–Oct figures.</div>
+<div class="privacy"><h2>Privacy</h2><p>Sources: data/bawang_sales_2026_clean.csv, Google Calendar, and Gmail.</p><p>No personal member data is shown on this dashboard. Only the count of member enquiries (15) is shown — no member names or email addresses.</p><p>Data retention / deletion: to confirm. No member names or email addresses are kept in this file.</p></div>
+</main>
+<script>
+const MEETING_HOURS=7.75,MEMBER_ENQUIRIES=15;
+const D={"months":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct"],"drinks":["Jasmine Milk Tea","Osmanthus Oolong","Brown Sugar Pu'er"],"series":[[103397.5,136520.1,99049.2,105285.5,114206.3,123239.2,126437.0,108217.8,110914.1,125788.0],[147842.5,193271.0,142207.0,148642.0,156806.0,170079.0,171860.0,153205.0,156273.0,176410.0],[89803.5,114871.2,82530.9,90376.2,92501.4,96634.5,98980.5,92011.5,91183.5,105645.9]],"totals":[341043.5,444662.3,323787.1,344303.7,363513.7,389952.7,397277.5,353434.3,358370.6,407843.9],"summary":"Oct 2026 sales were S$407,844, up 13.8% on Sep, and Osmanthus Oolong is the top seller at 43% of Jan–Oct sales."};
+const C=['var(--c0)','var(--c1)','var(--c2)'];
+const f=n=>'S$'+Math.round(n).toLocaleString('en-SG');
+document.getElementById('sum').textContent=D.summary;
+document.getElementById('grand').textContent=f(D.totals.reduce((a,b)=>a+b,0));
+document.getElementById('oct').textContent=f(D.totals[9]);
+for(const[id,v]of[['mh',MEETING_HOURS],['me',MEMBER_ENQUIRIES]]){const e=document.getElementById(id);e.textContent=v==null?'Not provided yet':v;if(v==null)e.className='na'}
+document.getElementById('lg').innerHTML=D.drinks.map((d,i)=>`<span><i style="background:${C[i]}"></i>${d}</span>`).join('');
+const mx=Math.max(...D.series.flat())*1.08,W=700,H=280,b=30,l=10,bw=(W-l*2)/10;let s='';
+D.months.forEach((m,k)=>{const top=H-b-Math.max(...D.series.map(sr=>sr[k]))/mx*(H-b-14);D.series.forEach((sr,i)=>{const h=sr[k]/mx*(H-b-14);s+=`<rect x="${l+k*bw+8+i*18}" y="${H-b-h}" width="16" height="${h}" fill="${C[i]}"/>`});
+s+=`<text x="${l+k*bw+bw/2}" y="${H-12}" text-anchor="middle" font-size="12" fill="currentColor">${m}</text><text x="${l+k*bw+bw/2}" y="${top-4}" text-anchor="middle" font-size="10" fill="currentColor">${Math.round(D.totals[k]/1000)}k</text>`});
+document.getElementById('ch').innerHTML=s;
+document.getElementById('tb').innerHTML='<tr><th>Month</th>'+D.drinks.map(d=>`<th>${d}</th>`).join('')+'<th>Total</th></tr>'+D.months.map((m,k)=>`<tr><td>${m} 2026</td>${D.series.map(sr=>`<td>${f(sr[k])}</td>`).join('')}<td>${f(D.totals[k])}</td></tr>`).join('')+`<tr><td>Jan–Oct 2026</td>${D.series.map(sr=>`<td>${f(sr.reduce((a,b)=>a+b,0))}</td>`).join('')}<td>${f(D.totals.reduce((a,b)=>a+b,0))}</td></tr>`;
+</script>
+</body>
+</html>
